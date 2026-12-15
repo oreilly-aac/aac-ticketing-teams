@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: sysops-squad-m
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/sysops}
+    username: ${SPRING_DATASOURCE_USERNAME:sysops}
+    password: ${SPRING_DATASOURCE_PASSWORD:sysops}
+  sql:
+    init:
+      mode: always
+      continue-on-error: false
+
+server:
+  port: 8080
+
+# Observability: wired for a cluster with Prometheus + Tempo, but never required to run.
+# The OTLP trace exporter degrades to logged warnings when no collector is present.
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: always
+  metrics:
+    tags:
+      application: sysops-squad-m
+  tracing:
+    sampling:
+      probability: 1.0
+  otlp:
+    tracing:
+      endpoint: ${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT:http://tempo.observability.svc.cluster.local:4318/v1/traces}

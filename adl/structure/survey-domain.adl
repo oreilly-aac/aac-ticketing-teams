@@ -1,0 +1,23 @@
+DESCRIPTION Describe Survey Domain
+CATEGORY Structural
+NAMESPACE SurveyNS
+DEFINE REPOSITORY Sysops Squad Repo
+       AS https://github.com/oreilly-aac/aac-ticketing-teams.git/
+
+DEFINE SYSTEM Sysops Squad AS sysops
+DEFINE DOMAIN Survey AS survey
+  DEFINE COMPONENT Send Survey AS invitation 
+  DEFINE COMPONENT Receive Survey AS response 
+  DEFINE COMPONENT Survey Templates AS template 
+
+# Structural assertions
+ASSERT(CLASSES are only CONTAINED within COMPONENTS) 
+
+# Allowed dependency assertions
+ASSERT(Send Survey IS DEPENDENT ON Survey Templates)
+ASSERT(Receive Survey IS DEPENDENT ON Survey Templates)
+
+# Disallowed dependency assertions
+ASSERT(Send Survey HAS NO DEPENDENCY ON Receive Survey)
+ASSERT(Receive Survey HAS NO DEPENDENCY ON Send Survey)
+ASSERT(Survey Templates HAS NO DEPENDENCY ON Send Survey or Receive Survey)

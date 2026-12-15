@@ -1,0 +1,71 @@
+DESCRIPTION Describe Team Structure For Sysops Squad System
+CATEGORY Team Structure
+DEFINE SYSTEM Sysops Squad AS sysops
+DEFINE REPOSITORY Sysops Squad Repo
+       AS https://github.com/oreilly-aac/aac-ticketing-teams.git/
+
+DEFINE TEAM Ticketing AS Stream-Aligned Team
+   ASSIGN DOMAIN TicketingNS.Ticketing
+   DEFINE PERSON Tim as tim@sysops.com
+   DEFINE AGENT Tina AS agent-tina@sysops.com
+
+DEFINE TEAM Survey AS Stream-Aligned Team
+   ASSIGN DOMAIN SurveyNS.Survey
+   DEFINE PERSON Sarah as sarah@sysops.com
+   DEFINE AGENT Sam AS agent-sam@sysops.com
+
+DEFINE TEAM Customer AS Stream-Aligned Team
+   ASSIGN DOMAIN CustomerNS.Customer
+   DEFINE PERSON Carl as carl@sysops.com
+   DEFINE AGENT Charles AS agent-charles@sysops.com
+
+DEFINE TEAM Infrastructure Support Team AS Platform Team
+   ASSIGN DOMAIN InfrastructureNS.Infrastructure
+   DEFINE PERSON Irene AS irene@sysops.com
+
+DEFINE TEAM Research Team AS Enabling Team
+   ASSIGN DOMAIN TicketingNS.Ticketing
+   ASSIGN DOMAIN SurveyNS.Survey
+   ASSIGN DOMAIN CustomerNS.Customer
+   DEFINE PERSON Randolph AS randolph@sysops.com
+
+DEFINE TEAM Super Users AS Exception Team
+   ASSIGN DOMAIN TicketingNS.Ticketing
+   ASSIGN DOMAIN SurveyNS.Survey
+   ASSIGN DOMAIN CustomerNS.Customer
+   ASSIGN DOMAIN InfrastructureNS.Infrastructure
+   DEFINE PERSON Mark AS mark@sysops.com
+
+DEFINE TEAM Exception AS Alumni Team
+   ASSIGN DOMAIN TicketingNS.Ticketing
+   ASSIGN DOMAIN SurveyNS.Survey
+   ASSIGN DOMAIN CustomerNS.Customer
+   ASSIGN DOMAIN InfrastructureNS.Infrastructure
+   DEFINE PERSON Anna as anna@sysops.com
+   DEFINE PERSON Aaron as aaron@sysops.com
+
+ASSERT(TEAM MEMBERS include PERSONS and AGENTS)
+ASSERT(No commits from anyone other than TEAM MEMBERS)
+
+ASSERT(TEAM MEMBERS in Stream-Aligned Teams cannot commit files
+       outside their domains)
+ASSERT(TEAM MEMBERS in Platform Teams cannot commit files
+       belonging to other teams)
+ASSERT(TEAM MEMBERS in Enabling Teams can commit files
+       belonging to Stream-Aligned Teams)
+ASSERT(TEAM MEMBERS in Complex Subsystem Teams cannot commit files
+       belonging to other teams)
+
+ASSERT(No merges between Enabling Teams and Stream-Aligned Teams
+       within the past month)
+ASSERT(No merge conflicts between Enabling Teams and Stream Aligned Teams
+       within the past month)
+ASSERT(No merges within Stream-Aligned Teams
+       within the past month)
+ASSERT(No merge conflicts within Stream-Aligned Teams
+       within the past month)
+
+ASSERT(No merges within Stream-Aligned Teams caused by AGENTS
+       within the past month)
+ASSERT(No merge conflicts within Stream-Aligned Teams caused by AGENTS
+       within the past month)

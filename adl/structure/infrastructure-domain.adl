@@ -1,0 +1,19 @@
+DESCRIPTION Describe Infrastructure Domain
+CATEGORY Structural
+NAMESPACE InfrastructureNS
+DEFINE REPOSITORY Sysops Squad Repo
+       AS https://github.com/oreilly-aac/aac-ticketing-teams.git/
+
+DEFINE SYSTEM Sysops Squad AS sysops
+DEFINE DOMAIN Infrastructure AS infrastructure
+  DEFINE COMPONENT Metrics Gathering AS observability 
+  DEFINE COMPONENT Customer Login AS customer-login 
+  DEFINE COMPONENT Admin Login AS admin-login 
+
+# Structural assertions
+ASSERT(CLASSES are only CONTAINED within COMPONENTS) 
+
+# Disallowed dependency assertions
+ASSERT(Metrics Gathering HAS NO DEPENDENCY ON other COMPONENTS)
+ASSERT(Customer Login HAS NO DEPENDENCY ON other COMPONENTS)
+ASSERT(Admin Login HAS NO DEPENDENCY ON other COMPONENTS)

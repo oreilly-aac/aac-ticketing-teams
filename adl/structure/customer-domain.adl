@@ -1,0 +1,17 @@
+DESCRIPTION Describe Customer Domain
+CATEGORY Structural
+NAMESPACE CustomerNS
+DEFINE REPOSITORY Sysops Squad Repo
+       AS https://github.com/oreilly-aac/aac-ticketing-teams.git/
+
+DEFINE SYSTEM Sysops Squad AS sysops
+  DEFINE DOMAIN Customer AS customer 
+    DEFINE COMPONENT Registration AS registration
+    DEFINE COMPONENT Profile AS profile 
+
+# Structural assertions
+ASSERT(CLASSES are only CONTAINED within COMPONENTS) 
+
+# Dependency assertions
+ASSERT(Registration HAS NO DEPENDENCY ON Profile)
+ASSERT(Profile HAS NO DEPENDENCY ON Registration)

@@ -1,0 +1,77 @@
+DESCRIPTION Describe Team Structure For Sysops Squad System
+CATEGORY Team Structure
+DEFINE SYSTEM Sysops Squad AS sysops
+DEFINE REPOSITORY Sysops Squad Repo
+       AS https://github.com/oreilly-aac/aac-ticketing-teams.git/
+
+DEFINE ROLE Ticketing Developer AS Stream-Aligned Team
+   ASSIGN DOMAIN TicketingNS.Ticketing
+
+DEFINE ROLE Survey Developer AS Stream-Aligned Team
+   ASSIGN DOMAIN SurveyNS.Survey
+
+DEFINE ROLE Customer Developer AS Stream-Aligned Team
+   ASSIGN DOMAIN CustomerNS.Customer
+
+DEFINE ROLE Infrastructure Support AS Platform Team
+   ASSIGN DOMAIN InfrastructureNS.Infrastructure
+
+DEFINE ROLE Research Developer AS Enabling Team
+   ASSIGN DOMAIN TicketingNS.Ticketing
+   ASSIGN DOMAIN SurveyNS.Survey
+   ASSIGN DOMAIN CustomerNS.Customer
+
+DEFINE ROLE Architect AS Architecture Team
+   ASSIGN DOMAIN TicketingNS.Ticketing
+   ASSIGN DOMAIN SurveyNS.Survey
+   ASSIGN DOMAIN CustomerNS.Customer
+   ASSIGN DOMAIN InfrastructureNS.Infrastructure
+	  
+
+DEFINE PERSON Tim AS tim@sysops.com 
+   ASSIGN ROLE Ticketing Developer
+
+DEFINE AGENT Tina AS agent-tina@sysops.com
+   ASSIGN ROLE Ticketing Developer
+
+DEFINE PERSON Sarah as sarah@sysops.com
+   ASSIGN ROLE Ticketing Developer
+   ASSIGN ROLE Survey Developer
+
+DEFINE AGENT Sam AS agent-sam@sysops.com
+   ASSIGN ROLE Survey Developer
+
+DEFINE PERSON Carl as carl@sysops.com
+   ASSIGN ROLE Customer Developer
+
+DEFINE AGENT Charles AS agent-charles@sysops.com
+   ASSIGN ROLE Customer Developer
+
+DEFINE PERSON Irene AS irene@sysops.com
+   ASSIGN ROLE Infrastructure Support
+
+DEFINE PERSON Randolph AS randolph@sysops.com
+   ASSIGN ROLE Research Developer
+
+DEFINE PERSON Mark AS mark@sysops.com
+   ASSIGN ROLE Architect
+
+DEFINE PERSON Anna as anna@sysops.com
+   ASSIGN ROLE Ticketing Developer
+   ASSIGN ROLE Customer Developer
+
+DEFINE PERSON Aaron as aaron@sysops.com
+   ASSIGN ROLE Customer Developer
+   ASSIGN ROLE Survey Developer
+
+ASSERT(TEAM MEMBERS include PERSONS and AGENTS)
+ASSERT(No commits from anyone other than TEAM MEMBERS)
+
+ASSERT(TEAM MEMBERS cannot commit DOMAIN files outside their respective ROLES or EXCEPTIONS)
+
+ASSERT(No merges between TEAM MEMBERS that share a ROLE within the past month)
+
+ASSERT(No merges caused by AGENTS within the past month)
+ASSERT(No merge conflicts caused by AGENTS within the past month)
+
+

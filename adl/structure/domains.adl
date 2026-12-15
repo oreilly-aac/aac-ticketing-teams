@@ -1,0 +1,13 @@
+DESCRIPTION Describe Ticketing Domain
+CATEGORY Structural
+DEFINE REPOSITORY Sysops Squad Repo
+       AS https://github.com/oreilly-aac/aac-ticketing-teams.git/
+
+DEFINE SYSTEM Sysops Squad AS sysops
+  DEFINE DOMAIN Ticketing AS ticketing 
+  DEFINE DOMAIN Survey AS survey 
+  DEFINE DOMAIN Customer AS customer 
+  DEFINE DOMAIN Infrastructure AS infrastructure 
+
+# Structural assertions
+ASSERT(CLASSES are only CONTAINED within SUBDOMAINS within DOMAINS)

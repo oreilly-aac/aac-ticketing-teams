@@ -1,0 +1,18 @@
+<configuration>
+    <!--
+      ArchUnit's bundled ASM cannot parse JDK class files newer than it knows about (e.g. running the
+      fitness functions on a JDK newer than the one the project targets). It safely falls back to a
+      simple import for those library classes and logs a warning per class. Our rules only inspect the
+      sysops.* classes, so silence this noise. Under the targeted JDK (21) there is no fallback at all.
+    -->
+    <logger name="com.tngtech.archunit.core.importer.ClassFileProcessor" level="OFF"/>
+
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} -- %msg%n</pattern>
+        </encoder>
+    </appender>
+    <root level="INFO">
+        <appender-ref ref="STDOUT"/>
+    </root>
+</configuration>

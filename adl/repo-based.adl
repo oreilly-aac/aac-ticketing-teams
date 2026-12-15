@@ -1,0 +1,27 @@
+DESCRIPTION Describe Team Structure For Sysops Squad System
+CATEGORY Team Structure
+DEFINE SYSTEM Sysops Squad AS sysops
+DEFINE REPOSITORY Sysops Squad Repo
+       AS https://github.com/oreilly-aac/aac-ticketing-teams.git/
+
+DEFINE PERSON Tim AS tim@sysops.com 
+DEFINE AGENT Tina AS agent-tina@sysops.com
+DEFINE PERSON Sarah as sarah@sysops.com
+DEFINE AGENT Sam AS agent-sam@sysops.com
+DEFINE PERSON Carl as carl@sysops.com
+DEFINE AGENT Charles AS agent-charles@sysops.com
+DEFINE PERSON Irene AS irene@sysops.com
+DEFINE PERSON Randolph AS randolph@sysops.com
+DEFINE PERSON Mark AS mark@wmrichards.com
+DEFINE PERSON Anna as anna@sysops.com
+DEFINE PERSON Aaron as aaron@sysops.com
+
+ASSERT(TEAM MEMBERS include PERSONS and AGENTS)
+ASSERT(No commits from anyone other than TEAM MEMBERS)
+
+ASSERT(No merges between TEAM MEMBERS within the past month)
+
+ASSERT(No merges caused by AGENTS within the past month)
+ASSERT(No merge conflicts caused by AGENTS within the past month)
+
+
